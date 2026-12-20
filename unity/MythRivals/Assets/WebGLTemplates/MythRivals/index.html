@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>{{{ PRODUCT_NAME }}}</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #140e1e; overflow: hidden; font-family: sans-serif; }
+    /* Vertical siempre: ocupa todo el móvil y se centra en pantallas anchas. */
+    #juego { position: fixed; inset: 0; margin: auto; width: min(100vw, 62.5dvh); height: 100dvh; display: block; background: #241a35; touch-action: none; outline: none; }
+    #carga { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; color: #ffc83d; font-size: 30px; font-weight: bold; pointer-events: none; text-align: center; }
+    #barra { width: 220px; height: 14px; border-radius: 7px; background: #3a2b55; overflow: hidden; }
+    #avance { width: 0; height: 100%; background: #ffc83d; }
+  </style>
+</head>
+<body>
+  <canvas id="juego" tabindex="-1"></canvas>
+  <div id="carga"><span id="texto">MYTH RIVALS</span><div id="barra"><div id="avance"></div></div></div>
+  <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+  <script>
+    createUnityInstance(document.getElementById("juego"), {
+      dataUrl: "Build/{{{ DATA_FILENAME }}}",
+      frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+      codeUrl: "Build/{{{ CODE_FILENAME }}}",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+    }, p => { document.getElementById("avance").style.width = 100 * p + "%"; })
+      .then(() => document.getElementById("carga").remove())
+      .catch(e => { document.getElementById("barra").remove(); document.getElementById("texto").textContent = "No se pudo cargar el juego: " + e; });
+  </script>
+</body>
+</html>

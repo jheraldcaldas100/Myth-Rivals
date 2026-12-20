@@ -1,0 +1,65 @@
+{
+  "rules": {
+    "lives": 4, "picksPerRound": 2, "offerSize": 3, "maxGroups": 8,
+    "branchRound": 2, "championL3Round": 4, "showdownRound": 5, "showdownLifeLoss": 2,
+    "troopLevel2Pct": 20, "overtimeSeconds": 30,
+    "weightRecruit": 100, "weightMultiply": 80, "weightUpgrade": 70, "weightSpell": 45, "weightChampion": 150
+  },
+  "champions": [
+    {
+      "id": "medusa", "name": "Medusa", "role": "Control", "count": 1,
+      "hp": 1500, "damage": 70, "intervalMs": 1200, "range": 3000, "speed": 1000, "radius": 350,
+      "params": [ {"k":"gazeEveryMs","v":6000}, {"k":"petrifyMs","v":1500}, {"k":"gazeRange","v":4000} ],
+      "branches": [
+        { "id": "petrificadora", "name": "Petrificadora",
+          "params": [ {"k":"coneTargets","v":3}, {"k":"shatterDamage","v":450}, {"k":"shatterRadius","v":1800} ] },
+        { "id": "reina_serpiente", "name": "Reina Serpiente",
+          "params": [ {"k":"summonEveryMs","v":5000}, {"k":"maxSnakes2","v":3}, {"k":"maxSnakes3","v":6} ] }
+      ]
+    },
+    {
+      "id": "zeus", "name": "Zeus", "role": "Daño", "count": 1,
+      "hp": 1250, "damage": 80, "intervalMs": 1200, "range": 4000, "speed": 1000, "radius": 350,
+      "params": [ {"k":"rayEvery","v":4}, {"k":"rayDamage","v":200} ],
+      "branches": [
+        { "id": "tormenta", "name": "Señor de la Tormenta",
+          "params": [ {"k":"chainTargets","v":3}, {"k":"chainPct","v":100}, {"k":"chainRadius","v":2000}, {"k":"raysToStun","v":3}, {"k":"stunMs","v":1000} ] },
+        { "id": "olimpo", "name": "Rey del Olimpo",
+          "params": [ {"k":"blessPct","v":20}, {"k":"blessShield","v":110}, {"k":"blessMs","v":4000}, {"k":"blessTargets3","v":3}, {"k":"sparkDamage","v":40} ] }
+      ]
+    }
+  ],
+  "troops": [
+    { "id": "hoplitas", "name": "Hoplitas", "role": "Tanque", "count": 2, "hp": 500, "damage": 52, "intervalMs": 1200, "range": 1000, "speed": 1100, "radius": 250,
+      "params": [ {"k":"frontBlockPct","v":30}, {"k":"phalanxPct","v":25}, {"k":"phalanxRadius","v":1200} ] },
+    { "id": "amazonas", "name": "Amazonas", "role": "Tirador", "count": 3, "hp": 220, "damage": 38, "intervalMs": 1000, "range": 5000, "speed": 1000, "radius": 220,
+      "params": [ {"k":"pierceEvery","v":3}, {"k":"pierceWidth","v":400} ] },
+    { "id": "minotauro", "name": "Minotauro", "role": "Iniciador", "count": 1, "hp": 1200, "damage": 95, "intervalMs": 1200, "range": 1000, "speed": 1100, "radius": 400,
+      "params": [ {"k":"chargeEveryMs","v":8000}, {"k":"chargeMinDist","v":1500}, {"k":"chargeSpeed","v":4000}, {"k":"stunMs","v":1000}, {"k":"lineLength","v":3000}, {"k":"lineWidth","v":600} ] },
+    { "id": "arpias", "name": "Arpías", "role": "Asesino", "count": 3, "hp": 345, "damage": 57, "intervalMs": 1000, "range": 900, "speed": 2500, "radius": 220,
+      "params": [ {"k":"jumpRange","v":3000} ] },
+    { "id": "ciclope", "name": "Cíclope", "role": "Artillería", "count": 1, "hp": 1000, "damage": 110, "intervalMs": 2500, "range": 5000, "speed": 800, "radius": 400,
+      "params": [ {"k":"splashRadius","v":1000}, {"k":"flightMs","v":600}, {"k":"rubbleMs","v":3000}, {"k":"slowPct","v":30} ] },
+    { "id": "espartos", "name": "Espartos", "role": "Enjambre", "count": 5, "hp": 240, "damage": 35, "intervalMs": 1000, "range": 900, "speed": 1300, "radius": 180,
+      "params": [ {"k":"revivePct","v":40} ] },
+    { "id": "satiro", "name": "Sátiro", "role": "Apoyo", "count": 1, "hp": 900, "damage": 65, "intervalMs": 1000, "range": 3000, "speed": 1000, "radius": 250,
+      "params": [ {"k":"auraRadius","v":2000}, {"k":"hastePct","v":30}, {"k":"regenPct","v":2} ] },
+    { "id": "circe", "name": "Circe", "role": "Control", "count": 1, "hp": 850, "damage": 85, "intervalMs": 1200, "range": 4000, "speed": 1000, "radius": 250,
+      "params": [ {"k":"pigEveryMs","v":5000}, {"k":"pigMs","v":2500}, {"k":"vulnPct","v":25}, {"k":"vulnMs","v":3000} ] }
+  ],
+  "summons": [
+    { "id": "serpiente", "name": "Serpiente", "role": "Invocación", "count": 1, "hp": 170, "damage": 22, "intervalMs": 1000, "range": 900, "speed": 1400, "radius": 180,
+      "params": [ {"k":"poisonDps","v":10}, {"k":"poisonMs","v":4000} ] }
+  ],
+  "spells": [
+    { "id": "flechas_apolo", "name": "Flechas de Apolo", "role": "Daño", "params": [ {"k":"atMs","v":3000}, {"k":"mainDamage","v":900}, {"k":"sideDamage","v":450}, {"k":"sideTargets","v":2} ] },
+    { "id": "egida", "name": "Égida de Atenea", "role": "Defensa", "params": [ {"k":"shield","v":400}, {"k":"durationMs","v":6000} ] },
+    { "id": "marea", "name": "Marea de Poseidón", "role": "Control", "params": [ {"k":"atMs","v":2000}, {"k":"push","v":1000}, {"k":"slowPct","v":50}, {"k":"slowMs","v":6000} ] },
+    { "id": "ambrosia", "name": "Ambrosía", "role": "Curación", "params": [ {"k":"healPct","v":60}, {"k":"thresholdPct","v":40}, {"k":"charges","v":5} ] },
+    { "id": "hades", "name": "Llamada de Hades", "role": "Remontada", "params": [ {"k":"charges","v":4}, {"k":"hpPct","v":80}, {"k":"durationMs","v":5000} ] }
+  ],
+  "decks": [
+    { "name": "Medusa", "champion": "medusa", "troops": ["hoplitas","amazonas","ciclope","circe"], "spells": ["flechas_apolo","egida","marea"] },
+    { "name": "Zeus", "champion": "zeus", "troops": ["hoplitas","espartos","minotauro","arpias"], "spells": ["flechas_apolo","ambrosia","hades"] }
+  ]
+}

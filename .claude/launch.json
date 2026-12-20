@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "myth-rivals-web", "runtimeExecutable": "node", "runtimeArgs": ["tools/servir-web.js"], "port": 8123 }
+  ]
+}

@@ -1,0 +1,4 @@
+<Project>
+  <!-- Compilados en artifacts/: si quedaran en src/, Unity importaría esas DLL. -->
+  <PropertyGroup><UseArtifactsOutput>true</UseArtifactsOutput></PropertyGroup>
+</Project>

@@ -1,0 +1,14 @@
+artifacts/
+bin/
+obj/
+.vs/
+*.user
+unity/MythRivals/[Ll]ibrary/
+unity/MythRivals/[Tt]emp/
+unity/MythRivals/[Ll]ogs/
+unity/MythRivals/[Uu]serSettings/
+unity/MythRivals/*.csproj
+unity/MythRivals/*.sln*
+# Copia automática de data/griega.json
+unity/MythRivals/Assets/Resources/griega.json*
+builds/
