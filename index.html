@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Myth Rivals</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #140e1e; overflow: hidden; font-family: sans-serif; }
+    /* Vertical siempre: ocupa todo el móvil y se centra en pantallas anchas. */
+    #juego { position: fixed; inset: 0; margin: auto; width: min(100vw, 62.5dvh); height: 100dvh; display: block; background: #241a35; touch-action: none; outline: none; }
+    #carga { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; color: #ffc83d; font-size: 30px; font-weight: bold; pointer-events: none; text-align: center; }
+    #barra { width: 220px; height: 14px; border-radius: 7px; background: #3a2b55; overflow: hidden; }
+    #avance { width: 0; height: 100%; background: #ffc83d; }
+  </style>
+</head>
+<body>
+  <canvas id="juego" tabindex="-1"></canvas>
+  <div id="carga"><span id="texto">MYTH RIVALS</span><div id="barra"><div id="avance"></div></div></div>
+  <script src="Build/web.loader.js"></script>
+  <script>
+    // Los datos van en 4 partes porque GitHub corta las subidas grandes; aquí se vuelven a unir.
+    const avance = p => { document.getElementById("avance").style.width = 100 * p + "%"; };
+    let listas = 0;
+    const parte = i => fetch("Build/datos." + i).then(r => { if (!r.ok) throw "falta la parte " + i; return r.arrayBuffer(); }).then(b => { avance(++listas / 4 * .6); return b; });
+    Promise.all([...Array(4).keys()].map(parte)).then(partes => createUnityInstance(document.getElementById("juego"), {
+      dataUrl: URL.createObjectURL(new Blob(partes)),
+      frameworkUrl: "Build/web.framework.js.unityweb",
+      codeUrl: "Build/web.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Myth Rivals",
+      productName: "Myth Rivals",
+      productVersion: "0.1.0",
+      cacheControl: url => url.startsWith("blob:") ? "no-store" : "must-revalidate",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+    }, p => avance(.6 + .4 * p)))
+      .then(() => document.getElementById("carga").remove())
+      .catch(e => { document.getElementById("barra").remove(); document.getElementById("texto").textContent = "No se pudo cargar el juego: " + e; });
+  </script>
+  <script>
+    // Con ?fps muestra la fluidez y la envía a tools/servir-web.js, para medir en un celular.
+    if (location.search.includes("fps")) {
+      const caja = document.createElement("div");
+      caja.style.cssText = "position:fixed;left:4px;bottom:4px;padding:3px 7px;background:#000a;color:#fff;font-size:13px;border-radius:6px;pointer-events:none;z-index:9";
+      document.body.append(caja);
+      let antes = performance.now(), inicio = antes, tramos = [];
+      requestAnimationFrame(function medir(t) {
+        tramos.push(t - antes); antes = t;
+        if (t - inicio > 3000) {
+          tramos.sort((a, b) => a - b);
+          const n = tramos.length, lienzo = document.getElementById("juego");
+          const m = { fps: Math.round(n / (t - inicio) * 1000), lento95: Math.round(tramos[Math.floor(n * .95)]), peor: Math.round(tramos[n - 1]), lienzo: lienzo.width + "x" + lienzo.height };
+          caja.textContent = m.fps + " fps · peor " + m.peor + " ms";
+          navigator.sendBeacon("medida", JSON.stringify(m));
+          inicio = t; tramos = [];
+        }
+        requestAnimationFrame(medir);
+      });
+    }
+  </script>
+</body>
+</html>
