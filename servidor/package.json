@@ -1,0 +1,8 @@
+{
+  "name": "myth-rivals-salas",
+  "private": true,
+  "description": "Salas privadas de Myth Rivals para jugar 1 contra 1",
+  "main": "index.js",
+  "scripts": { "start": "node index.js", "test": "node --test salas.test.js" },
+  "engines": { "node": ">=20" }
+}
