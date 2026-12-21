@@ -16,23 +16,24 @@
 <body>
   <canvas id="juego" tabindex="-1"></canvas>
   <div id="carga"><span id="texto">MYTH RIVALS</span><div id="barra"><div id="avance"></div></div></div>
-  <script src="Build/web.loader.js"></script>
+  <script src="v2/web.loader.js"></script>
   <script>
-    // Los datos van en 4 partes porque GitHub corta las subidas grandes; aquí se vuelven a unir.
+    // Los archivos grandes van en partes porque GitHub corta las subidas grandes; aquí se vuelven a unir.
     const avance = p => { document.getElementById("avance").style.width = 100 * p + "%"; };
     let listas = 0;
-    const parte = i => fetch("Build/datos." + i).then(r => { if (!r.ok) throw "falta la parte " + i; return r.arrayBuffer(); }).then(b => { avance(++listas / 4 * .6); return b; });
-    Promise.all([...Array(4).keys()].map(parte)).then(partes => createUnityInstance(document.getElementById("juego"), {
-      dataUrl: URL.createObjectURL(new Blob(partes)),
-      frameworkUrl: "Build/web.framework.js.unityweb",
-      codeUrl: "Build/web.wasm.unityweb",
+    const parte = f => fetch("v2/" + f).then(r => { if (!r.ok) throw "falta " + f; return r.arrayBuffer(); }).then(b => { avance(++listas / 7 * .8); return b; });
+    const unir = (nombre, n) => Promise.all([...Array(n).keys()].map(i => parte(nombre + "." + i))).then(p => URL.createObjectURL(new Blob(p)));
+    Promise.all([unir("datos", 4), unir("codigo", 3)]).then(([datos, codigo]) => createUnityInstance(document.getElementById("juego"), {
+      dataUrl: datos,
+      frameworkUrl: "v2/web.framework.js.unityweb",
+      codeUrl: codigo,
       streamingAssetsUrl: "StreamingAssets",
       companyName: "Myth Rivals",
       productName: "Myth Rivals",
       productVersion: "0.1.0",
       cacheControl: url => url.startsWith("blob:") ? "no-store" : "must-revalidate",
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
-    }, p => avance(.6 + .4 * p)))
+    }, p => avance(.8 + .2 * p)))
       .then(() => document.getElementById("carga").remove())
       .catch(e => { document.getElementById("barra").remove(); document.getElementById("texto").textContent = "No se pudo cargar el juego: " + e; });
   </script>
